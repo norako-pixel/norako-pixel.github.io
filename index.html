@@ -231,28 +231,45 @@ Open to freelance work and collaboration projects</p>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
-  <div class="modal-box">
+  <div class="modal-box" style="max-width: 520px;">
     <button class="modal-close-x" id="modal-close-btn" aria-label="Close modal"><i data-lucide="x" style="width:24px;height:24px;"></i></button>
+    
+    <!-- Form View -->
     <div id="modal-form-view">
       <h3 class="typo-h3" id="modal-title-el" data-template-id="modal-title" style="font-size: 27px; margin-bottom: 24px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal;">Get in touch</h3>
+      
       <form id="contact-form">
+        <!-- Inquiry Type -->
         <div style="margin-bottom:20px;">
-          <label for="modal-name-input" class="typo-h5" style="display:block; margin-bottom:8px;">Name</label>
-          <input type="text" id="modal-name-input" placeholder="Your name" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+          <label for="inquiry-type" class="typo-h5" style="display:block; margin-bottom:8px;">Inquiry Type</label>
+          <select id="inquiry-type" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+            <option value="">Select type...</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="commission">Commission</option>
+            <option value="other">Other</option>
+          </select>
         </div>
+
+        <!-- Dynamic Fields Container -->
+        <div id="dynamic-fields"></div>
+
+        <!-- Contact Info (always shown) -->
         <div style="margin-bottom:20px;">
-          <label for="modal-email-input" class="typo-h5" style="display:block; margin-bottom:8px;">Email</label>
-          <input type="email" id="modal-email-input" placeholder="your@email.com" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+          <label for="modal-contact-input" class="typo-h5" style="display:block; margin-bottom:8px;">Contact <span style="font-weight:400; font-size:0.7rem; color:#999;">(Email / Discord / Instagram)</span></label>
+          <input type="text" id="modal-contact-input" placeholder="you@email.com or discord#1234 or @instagram" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
         </div>
-        <div style="margin-bottom:24px;">
-          <label for="modal-message-input" class="typo-h5" style="display:block; margin-bottom:8px;">Message</label>
-          <textarea id="modal-message-input" placeholder="Tell me about your project..." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:120px; resize:vertical;"></textarea>
-        </div>
+
+        <!-- Error Message -->
+        <p id="contact-form-error" style="display:none; color:#830c0e; font-size:0.9rem; margin-bottom:16px; text-align:center;"></p>
+
+        <!-- Submit -->
         <button type="submit" class="btn-outline" data-template-id="modal-submit" id="modal-submit-btn" style="width: 100%; background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500;">
           <span data-template-id="modal-submit-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Send Message</span>
         </button>
       </form>
     </div>
+
+    <!-- Confirmation View -->
     <div id="modal-confirmation-view" style="display:none; text-align:center;">
       <h3 class="typo-h3" style="font-size:1.4rem; margin-bottom:16px; color:#830c0e;">Thank you!</h3>
       <p class="typo-body" style="font-size:1rem; line-height:1.6; color:#830c0e; margin-bottom:24px;">Your message has been sent. I'll get back to you soon.</p>
@@ -260,7 +277,7 @@ Open to freelance work and collaboration projects</p>
     </div>
   </div>
 </div>
-
+  
 <!-- Hidden swap images -->
 <img id="swap-project-3-image-1" data-template-id="swap-project-3-image-1" loading="lazy" style="display:none;" src="canva://MAFf8VJJ_a4/1" alt="High Flash Casual Older and Younger Woman Wearing Headphones">
 <img id="swap-project-3-image-2" data-template-id="swap-project-3-image-2" loading="lazy" style="display:none;" src="canva://MAFf8otwArU/1" alt="High Flash Casual Tech Older Woman Surrounded by Smartphones">
