@@ -772,14 +772,67 @@
             outline-offset: 2px;
         }
         #contact-form input,
-        #contact-form textarea {
+        #contact-form textarea,
+        #contact-form select {
             box-sizing: border-box;
         }
         #contact-form input:focus,
-        #contact-form textarea:focus {
+        #contact-form textarea:focus,
+        #contact-form select:focus {
             outline: 2px solid #f39ed9;
             outline-offset: 0;
             border-color: #f39ed9;
+        }
+        .field-group {
+            margin-bottom: 20px;
+        }
+        .field-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Okomito', sans-serif;
+            font-size: 1rem;
+            color: #830c0e;
+            background: #fff;
+        }
+        .field-hint {
+            font-family: 'Okomito', sans-serif;
+            font-weight: 300;
+            font-size: 0.8rem;
+            color: #830c0e;
+            opacity: 0.65;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #f39ed9;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .budget-row {
+            display: flex;
+            gap: 8px;
+        }
+        .budget-row select {
+            flex: 0 0 96px;
+        }
+        .budget-row input {
+            flex: 1 1 auto;
+        }
+        .conditional-block {
+            display: none;
+        }
+        .conditional-block.is-visible {
+            display: block;
         }
 
         button[data-template-id="hero-explore"],
@@ -966,15 +1019,114 @@ Open to freelance work and collaboration projects</p>
     <div id="modal-form-view">
      <h3 class="typo-h3" id="modal-title-el" data-template-id="modal-title" style="font-size: 27px; margin-bottom: 24px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal;">Get in touch</h3>
      <form id="contact-form" onsubmit="handleContactFormSubmit(event)">
-      <div style="margin-bottom:20px;">
-       <label for="modal-name-input" class="typo-h5" style="display:block; margin-bottom:8px;">Name</label> <input type="text" id="modal-name-input" placeholder="Your name" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+
+      <div class="field-group">
+       <label for="modal-name-input" class="typo-h5" style="display:block; margin-bottom:8px;">Name</label>
+       <input type="text" id="modal-name-input" class="field-input" placeholder="Your name">
       </div>
-      <div style="margin-bottom:20px;">
-       <label for="modal-email-input" class="typo-h5" style="display:block; margin-bottom:8px;">Email</label> <input type="email" id="modal-email-input" placeholder="your@email.com" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+
+      <div class="field-group">
+       <label for="modal-type-select" class="typo-h5" style="display:block; margin-bottom:8px;">Inquiry Type</label>
+       <select id="modal-type-select" class="field-input" onchange="handleTypeChange()">
+        <option value="">Select an option...</option>
+        <option value="collaboration">Collaboration</option>
+        <option value="commission">Commission</option>
+        <option value="other">Other</option>
+       </select>
       </div>
-      <div style="margin-bottom:24px;">
-       <label for="modal-message-input" class="typo-h5" style="display:block; margin-bottom:8px;">Message</label> <textarea id="modal-message-input" placeholder="Tell me about your project..." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:120px; resize:vertical;"></textarea>
-      </div><button type="submit" class="btn-outline" data-template-id="modal-submit" style="width: 100%; background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500;"><span data-template-id="modal-submit-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Send Message</span></button>
+
+      <!-- COLLABORATION FIELDS -->
+      <div id="collab-fields" class="conditional-block">
+       <div class="field-group">
+        <label for="collab-details" class="typo-h5" style="display:block; margin-bottom:8px;">Details</label>
+        <textarea id="collab-details" class="field-input" placeholder="Tell me about the collaboration — what it's for, timeline, what you have in mind..." style="min-height:100px; resize:vertical;"></textarea>
+       </div>
+       <div class="field-group">
+        <label class="checkbox-row">
+         <input type="checkbox" id="collab-paid" onchange="handleCollabPaidChange()">
+         <span class="typo-h5" style="text-transform:none; font-size:0.95rem; letter-spacing:normal;">This is a paid collaboration</span>
+        </label>
+       </div>
+       <div id="collab-paid-fields" class="conditional-block field-group">
+        <label for="collab-budget" class="typo-h5" style="display:block; margin-bottom:8px;">Budget</label>
+        <div class="budget-row">
+         <select id="collab-currency" class="field-input">
+          <option value="USD" selected>USD</option>
+          <option value="IDR">IDR</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="SGD">SGD</option>
+          <option value="AUD">AUD</option>
+          <option value="JPY">JPY</option>
+         </select>
+         <input type="number" id="collab-budget" class="field-input" placeholder="Amount" min="0" step="any">
+        </div>
+       </div>
+       <div id="collab-unpaid-fields" class="conditional-block field-group">
+        <label for="collab-compensation" class="typo-h5" style="display:block; margin-bottom:8px;">Non-monetary Compensation <span style="opacity:0.6; text-transform:none;">(optional)</span></label>
+        <input type="text" id="collab-compensation" class="field-input" placeholder="e.g. feedback, exposure, product trade, credit">
+       </div>
+      </div>
+
+      <!-- COMMISSION FIELDS -->
+      <div id="commission-fields" class="conditional-block">
+       <div class="field-group">
+        <label for="commission-type" class="typo-h5" style="display:block; margin-bottom:8px;">Commission Type</label>
+        <select id="commission-type" class="field-input" onchange="handleCommissionTypeChange()">
+         <option value="">Select an option...</option>
+         <option value="character">Character</option>
+         <option value="environment">Environment</option>
+         <option value="item-icon">Item / Icons</option>
+         <option value="ui-ux">UI/UX</option>
+         <option value="other">Other</option>
+        </select>
+       </div>
+       <div id="commission-type-other-wrap" class="conditional-block field-group">
+        <input type="text" id="commission-type-other" class="field-input" placeholder="Please specify the type">
+       </div>
+       <div class="field-group">
+        <label class="checkbox-row">
+         <input type="checkbox" id="commission-animated" onchange="handleCommissionAnimatedChange()">
+         <span class="typo-h5" style="text-transform:none; font-size:0.95rem; letter-spacing:normal;">Animated</span>
+        </label>
+       </div>
+       <div class="field-group">
+        <label for="commission-details" class="typo-h5" style="display:block; margin-bottom:8px;">Details</label>
+        <textarea id="commission-details" class="field-input" placeholder="Canvas size, references, deadline, style notes..." style="min-height:100px; resize:vertical;"></textarea>
+        <p class="field-hint" id="commission-details-hint">Tip: include canvas size, references, deadline, and style notes.</p>
+       </div>
+       <div class="field-group">
+        <label for="commission-budget" class="typo-h5" style="display:block; margin-bottom:8px;">Estimated Budget</label>
+        <div class="budget-row">
+         <select id="commission-currency" class="field-input">
+          <option value="USD" selected>USD</option>
+          <option value="IDR">IDR</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="SGD">SGD</option>
+          <option value="AUD">AUD</option>
+          <option value="JPY">JPY</option>
+         </select>
+         <input type="number" id="commission-budget" class="field-input" placeholder="Amount" min="0" step="any">
+        </div>
+       </div>
+      </div>
+
+      <!-- OTHER FIELDS -->
+      <div id="other-fields" class="conditional-block">
+       <div class="field-group">
+        <label for="other-details" class="typo-h5" style="display:block; margin-bottom:8px;">Details</label>
+        <textarea id="other-details" class="field-input" placeholder="Tell me what's on your mind..." style="min-height:100px; resize:vertical;"></textarea>
+       </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:24px;">
+       <label for="modal-contact-input" class="typo-h5" style="display:block; margin-bottom:8px;">Contact Info</label>
+       <input type="text" id="modal-contact-input" class="field-input" placeholder="Email, Discord, or social media handle">
+       <p class="field-hint">Just one is fine — whichever's easiest to reach you on.</p>
+      </div>
+
+      <button type="submit" class="btn-outline" data-template-id="modal-submit" style="width: 100%; background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500;"><span data-template-id="modal-submit-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Send Message</span></button>
      </form>
     </div><!-- Confirmation View -->
     <div id="modal-confirmation-view" style="display:none; text-align:center;">
@@ -1174,6 +1326,7 @@ Open to freelance work and collaboration projects</p>
                 document.getElementById('modal-form-view').style.display = 'block';
                 document.getElementById('modal-confirmation-view').style.display = 'none';
                 document.getElementById('contact-form').reset();
+                resetConditionalFields();
             }, 300);
         }
 
@@ -1186,23 +1339,68 @@ Open to freelance work and collaboration projects</p>
             }, 100);
         }
 
+        // ---- Dynamic inquiry-type field logic ----
+
+        function resetConditionalFields() {
+            document.getElementById('collab-fields').classList.remove('is-visible');
+            document.getElementById('commission-fields').classList.remove('is-visible');
+            document.getElementById('other-fields').classList.remove('is-visible');
+            document.getElementById('collab-paid-fields').classList.remove('is-visible');
+            document.getElementById('collab-unpaid-fields').classList.remove('is-visible');
+            document.getElementById('commission-type-other-wrap').classList.remove('is-visible');
+            document.getElementById('commission-details-hint').textContent = 'Tip: include canvas size, references, deadline, and style notes.';
+        }
+
+        function handleTypeChange() {
+            const type = document.getElementById('modal-type-select').value;
+            resetConditionalFields();
+
+            document.getElementById('collab-fields').classList.toggle('is-visible', type === 'collaboration');
+            document.getElementById('commission-fields').classList.toggle('is-visible', type === 'commission');
+            document.getElementById('other-fields').classList.toggle('is-visible', type === 'other');
+
+            if (type === 'collaboration') {
+                // Default state: unpaid fields shown until "paid" is checked
+                const paidChecked = document.getElementById('collab-paid').checked;
+                document.getElementById('collab-paid-fields').classList.toggle('is-visible', paidChecked);
+                document.getElementById('collab-unpaid-fields').classList.toggle('is-visible', !paidChecked);
+            }
+        }
+
+        function handleCollabPaidChange() {
+            const paidChecked = document.getElementById('collab-paid').checked;
+            document.getElementById('collab-paid-fields').classList.toggle('is-visible', paidChecked);
+            document.getElementById('collab-unpaid-fields').classList.toggle('is-visible', !paidChecked);
+        }
+
+        function handleCommissionTypeChange() {
+            const val = document.getElementById('commission-type').value;
+            document.getElementById('commission-type-other-wrap').classList.toggle('is-visible', val === 'other');
+        }
+
+        function handleCommissionAnimatedChange() {
+            const animated = document.getElementById('commission-animated').checked;
+            const hint = document.getElementById('commission-details-hint');
+            hint.textContent = animated
+                ? 'Since it\'s animated, please describe the animation(s) needed (e.g. idle, walk cycle, loop length), plus canvas size, references, and deadline.'
+                : 'Tip: include canvas size, references, deadline, and style notes.';
+        }
+
         // Sends the contact form data as a formatted embed to Discord via webhook.
         // Discord expects field values under 1024 chars; message is truncated defensively.
-        async function sendToDiscord(name, email, message) {
-            const truncatedMessage = message.length > 1000
-                ? message.slice(0, 1000) + '… (dipotong)'
-                : message;
+        async function sendToDiscord(fields) {
+            const embedFields = fields.map(f => ({
+                name: f.name,
+                value: (f.value && f.value.length > 1000) ? f.value.slice(0, 1000) + '… (dipotong)' : (f.value || '-'),
+                inline: !!f.inline
+            }));
 
             const payload = {
                 username: "Portfolio Contact Form",
                 embeds: [{
                     title: "📩 Pesan Baru dari Portfolio",
                     color: 15939033,
-                    fields: [
-                        { name: "Nama", value: name || "-", inline: true },
-                        { name: "Email", value: email || "-", inline: true },
-                        { name: "Pesan", value: truncatedMessage || "-" }
-                    ],
+                    fields: embedFields,
                     timestamp: new Date().toISOString()
                 }]
             };
@@ -1218,14 +1416,12 @@ Open to freelance work and collaboration projects</p>
             }
         }
 
-        async function handleContactFormSubmit(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('modal-name-input').value.trim();
-            const email = document.getElementById('modal-email-input').value.trim();
-            const message = document.getElementById('modal-message-input').value.trim();
-            
-            // Get or create error message element
+        function getVal(id) {
+            const el = document.getElementById(id);
+            return el ? el.value.trim() : '';
+        }
+
+        function showFormError(msg) {
             let errorMsg = document.getElementById('contact-form-error');
             if (!errorMsg) {
                 errorMsg = document.createElement('p');
@@ -1236,17 +1432,123 @@ Open to freelance work and collaboration projects</p>
                 errorMsg.style.textAlign = 'center';
                 document.getElementById('contact-form').insertBefore(errorMsg, document.getElementById('contact-form').firstChild);
             }
-            
-            if (!name || !email || !message) {
-                errorMsg.textContent = 'Please fill in all fields';
-                errorMsg.style.display = 'block';
+            errorMsg.textContent = msg;
+            errorMsg.style.display = 'block';
+        }
+
+        function clearFormError() {
+            const errorMsg = document.getElementById('contact-form-error');
+            if (errorMsg) {
+                errorMsg.style.display = 'none';
+                errorMsg.textContent = '';
+            }
+        }
+
+        async function handleContactFormSubmit(event) {
+            event.preventDefault();
+
+            const name = getVal('modal-name-input');
+            const type = getVal('modal-type-select');
+            const contactInfo = getVal('modal-contact-input');
+
+            if (!name || !type || !contactInfo) {
+                showFormError('Please fill in your name, inquiry type, and contact info.');
                 return;
             }
-            
-            // Clear error message on success
-            errorMsg.style.display = 'none';
-            errorMsg.textContent = '';
-            
+
+            // Build type-specific payload + Discord fields
+            const discordFields = [
+                { name: 'Name', value: name, inline: true },
+                { name: 'Type', value: type.charAt(0).toUpperCase() + type.slice(1), inline: true },
+                { name: 'Contact Info', value: contactInfo, inline: true }
+            ];
+
+            const sheetData = {
+                name: name,
+                type: type,
+                contact_info: contactInfo,
+                submitted_at: new Date().toISOString()
+            };
+
+            if (type === 'collaboration') {
+                const details = getVal('collab-details');
+                const isPaid = document.getElementById('collab-paid').checked;
+
+                if (!details) {
+                    showFormError('Please add some details about the collaboration.');
+                    return;
+                }
+
+                discordFields.push({ name: 'Details', value: details });
+                discordFields.push({ name: 'Paid', value: isPaid ? 'Yes' : 'No', inline: true });
+
+                sheetData.details = details;
+                sheetData.paid = isPaid;
+
+                if (isPaid) {
+                    const currency = getVal('collab-currency');
+                    const budget = getVal('collab-budget');
+                    if (!budget) {
+                        showFormError('Please enter a budget amount.');
+                        return;
+                    }
+                    discordFields.push({ name: 'Budget', value: `${currency} ${budget}`, inline: true });
+                    sheetData.budget = `${currency} ${budget}`;
+                } else {
+                    const compensation = getVal('collab-compensation');
+                    if (compensation) {
+                        discordFields.push({ name: 'Non-monetary Compensation', value: compensation });
+                        sheetData.compensation = compensation;
+                    }
+                }
+            } else if (type === 'commission') {
+                let commType = getVal('commission-type');
+                const commTypeOther = getVal('commission-type-other');
+                const animated = document.getElementById('commission-animated').checked;
+                const details = getVal('commission-details');
+                const currency = getVal('commission-currency');
+                const budget = getVal('commission-budget');
+
+                if (!commType) {
+                    showFormError('Please select a commission type.');
+                    return;
+                }
+                if (commType === 'other' && !commTypeOther) {
+                    showFormError('Please specify the commission type.');
+                    return;
+                }
+                if (!details) {
+                    showFormError('Please add some details for the commission.');
+                    return;
+                }
+                if (!budget) {
+                    showFormError('Please enter an estimated budget.');
+                    return;
+                }
+
+                const commTypeLabel = commType === 'other' ? commTypeOther : commType.replace('-', ' / ');
+
+                discordFields.push({ name: 'Commission Type', value: commTypeLabel, inline: true });
+                discordFields.push({ name: 'Animated', value: animated ? 'Yes' : 'No', inline: true });
+                discordFields.push({ name: 'Estimated Budget', value: `${currency} ${budget}`, inline: true });
+                discordFields.push({ name: 'Details', value: details });
+
+                sheetData.commission_type = commTypeLabel;
+                sheetData.animated = animated;
+                sheetData.details = details;
+                sheetData.budget = `${currency} ${budget}`;
+            } else if (type === 'other') {
+                const details = getVal('other-details');
+                if (!details) {
+                    showFormError('Please add some details.');
+                    return;
+                }
+                discordFields.push({ name: 'Details', value: details });
+                sheetData.details = details;
+            }
+
+            clearFormError();
+
             // Disable submit button and show loading state
             const submitBtn = document.querySelector('button[data-template-id="modal-submit"]');
             const originalText = submitBtn.querySelector('span').textContent;
@@ -1258,7 +1560,7 @@ Open to freelance work and collaboration projects</p>
 
             // Try sending to Discord first (primary notification channel)
             try {
-                await sendToDiscord(name, email, message);
+                await sendToDiscord(discordFields);
                 discordOk = true;
             } catch (err) {
                 console.error('Failed to send to Discord:', err);
@@ -1266,28 +1568,22 @@ Open to freelance work and collaboration projects</p>
 
             // Also save to Canva Sheet as a backup record
             try {
-                const result = await window.dataSdk.create({
-                    name: name,
-                    email: email,
-                    message: message,
-                    submitted_at: new Date().toISOString()
-                });
+                const result = await window.dataSdk.create(sheetData);
                 sheetOk = !!(result && result.isOk);
             } catch (err) {
                 console.error('Failed to save to Canva Sheet:', err);
             }
-            
+
             // Re-enable submit button
             submitBtn.disabled = false;
             submitBtn.querySelector('span').textContent = originalText;
-            
+
             if (discordOk || sheetOk) {
                 // Show confirmation view as long as at least one channel succeeded
                 document.getElementById('modal-form-view').style.display = 'none';
                 document.getElementById('modal-confirmation-view').style.display = 'block';
             } else {
-                errorMsg.textContent = 'Failed to send message. Please try again.';
-                errorMsg.style.display = 'block';
+                showFormError('Failed to send message. Please try again.');
             }
         }
 
