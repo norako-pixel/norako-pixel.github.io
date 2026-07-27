@@ -1,6 +1,6 @@
 // =============================================
 //  Portfolio Script
-//  (Webhook Discord dipindah ke backend)
+//  Webhook AMAN — via Netlify Function
 // =============================================
 
 const projectIds = ['project-1', 'project-2', 'project-3', 'project-4'];
@@ -115,7 +115,7 @@ const revealObserver = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.1 });
 
-// --- Modal & Form ---
+// --- Modal ---
 function closeContactModal() {
     const modal = document.getElementById('contact-modal');
     modal.classList.remove('open');
@@ -123,6 +123,8 @@ function closeContactModal() {
         document.getElementById('modal-form-view').style.display = 'block';
         document.getElementById('modal-confirmation-view').style.display = 'none';
         document.getElementById('contact-form').reset();
+        document.getElementById('dynamic-fields').innerHTML = '';
+        document.getElementById('inquiry-type').value = '';
     }, 300);
 }
 
@@ -130,47 +132,231 @@ function openContactModal() {
     const modal = document.getElementById('contact-modal');
     modal.classList.add('open');
     setTimeout(() => {
-        document.getElementById('modal-name-input').focus();
+        document.getElementById('inquiry-type').focus();
     }, 100);
 }
 
-// --- Form Handler (AMAN, tanpa webhook di frontend) ---
+// =============================================
+//  Dynamic Form Fields
+// =============================================
+
+function generateCollaborationFields() {
+    return `
+        <div style="margin-bottom:20px;">
+            <label for="collab-detail" class="typo-h5" style="display:block; margin-bottom:8px;">Project Details</label>
+            <textarea id="collab-detail" placeholder="Tell me about your project, goals, timeline..." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:100px; resize:vertical;"></textarea>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label class="typo-h5" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="collab-paid-checkbox" style="width:18px; height:18px; cursor:pointer;">
+                This is a paid collaboration
+            </label>
+        </div>
+        <div id="collab-budget-wrap" style="display:none; margin-bottom:20px;">
+            <label for="collab-budget" class="typo-h5" style="display:block; margin-bottom:8px;">Estimated Budget</label>
+            <div style="display:flex; gap:8px;">
+                <select id="collab-currency" style="padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="IDR">IDR</option>
+                    <option value="GBP">GBP</option>
+                </select>
+                <input type="number" id="collab-budget" placeholder="Amount" style="flex:1; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+            </div>
+        </div>
+        <div id="collab-unpaid-wrap" style="display:none; margin-bottom:20px;">
+            <label for="collab-unpaid-detail" class="typo-h5" style="display:block; margin-bottom:8px;">Compensation / Trade Details</label>
+            <textarea id="collab-unpaid-detail" placeholder="What can you offer in return? (e.g., exposure, product, cross-promotion, etc.)" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:80px; resize:vertical;"></textarea>
+        </div>
+    `;
+}
+
+function generateCommissionFields() {
+    return `
+        <div style="margin-bottom:20px;">
+            <label for="commission-type" class="typo-h5" style="display:block; margin-bottom:8px;">Commission Type</label>
+            <select id="commission-type" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+                <option value="">Select type...</option>
+                <option value="character">Character</option>
+                <option value="environment">Environment</option>
+                <option value="items-icons">Items / Icons</option>
+                <option value="ui-ux">UI / UX</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div id="commission-other-wrap" style="display:none; margin-bottom:20px;">
+            <label for="commission-other-type" class="typo-h5" style="display:block; margin-bottom:8px;">Specify Type</label>
+            <input type="text" id="commission-other-type" placeholder="e.g., Animation, 3D Model, etc." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+        </div>
+        <div style="margin-bottom:20px;">
+            <label class="typo-h5" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="commission-animated-checkbox" style="width:18px; height:18px; cursor:pointer;">
+                Includes animation
+            </label>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label for="commission-detail" class="typo-h5" style="display:block; margin-bottom:8px;">Project Details</label>
+            <textarea id="commission-detail" placeholder="Describe what you need:&#10;• Subject / character description&#10;• Canvas size / resolution&#10;• Animation details (if applicable): duration, framerate, what should be animated&#10;• References / mood board links&#10;• Deadline (if any)" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:140px; resize:vertical;"></textarea>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label for="commission-budget" class="typo-h5" style="display:block; margin-bottom:8px;">Estimated Budget</label>
+            <div style="display:flex; gap:8px;">
+                <select id="commission-currency" style="padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="IDR">IDR</option>
+                    <option value="GBP">GBP</option>
+                </select>
+                <input type="number" id="commission-budget" placeholder="Amount" style="flex:1; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+            </div>
+        </div>
+    `;
+}
+
+function generateOtherFields() {
+    return `
+        <div style="margin-bottom:20px;">
+            <label for="other-detail" class="typo-h5" style="display:block; margin-bottom:8px;">Details</label>
+            <textarea id="other-detail" placeholder="Tell me what you're looking for..." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:120px; resize:vertical;"></textarea>
+        </div>
+    `;
+}
+
+function setupDynamicForm() {
+    const inquiryType = document.getElementById('inquiry-type');
+    const dynamicFields = document.getElementById('dynamic-fields');
+
+    function renderFields() {
+        const type = inquiryType.value;
+        if (type === 'collaboration') {
+            dynamicFields.innerHTML = generateCollaborationFields();
+            setupCollaborationListeners();
+        } else if (type === 'commission') {
+            dynamicFields.innerHTML = generateCommissionFields();
+            setupCommissionListeners();
+        } else if (type === 'other') {
+            dynamicFields.innerHTML = generateOtherFields();
+        } else {
+            dynamicFields.innerHTML = '';
+        }
+    }
+
+    inquiryType.addEventListener('change', renderFields);
+}
+
+function setupCollaborationListeners() {
+    const paidCheckbox = document.getElementById('collab-paid-checkbox');
+    const budgetWrap = document.getElementById('collab-budget-wrap');
+    const unpaidWrap = document.getElementById('collab-unpaid-wrap');
+
+    if (paidCheckbox) {
+        paidCheckbox.addEventListener('change', () => {
+            if (paidCheckbox.checked) {
+                budgetWrap.style.display = 'block';
+                unpaidWrap.style.display = 'none';
+            } else {
+                budgetWrap.style.display = 'none';
+                unpaidWrap.style.display = 'block';
+            }
+        });
+        budgetWrap.style.display = 'none';
+        unpaidWrap.style.display = 'block';
+    }
+}
+
+function setupCommissionListeners() {
+    const commissionType = document.getElementById('commission-type');
+    const otherWrap = document.getElementById('commission-other-wrap');
+
+    if (commissionType) {
+        commissionType.addEventListener('change', () => {
+            if (commissionType.value === 'other') {
+                otherWrap.style.display = 'block';
+            } else {
+                otherWrap.style.display = 'none';
+            }
+        });
+        otherWrap.style.display = 'none';
+    }
+}
+
+function collectFormData() {
+    const inquiryType = document.getElementById('inquiry-type').value;
+    const contact = document.getElementById('modal-contact-input').value.trim();
+    
+    let data = { inquiryType, contact };
+
+    if (inquiryType === 'collaboration') {
+        data.detail = document.getElementById('collab-detail')?.value || '';
+        const isPaid = document.getElementById('collab-paid-checkbox')?.checked || false;
+        data.isPaid = isPaid;
+        if (isPaid) {
+            data.currency = document.getElementById('collab-currency')?.value || 'USD';
+            data.budget = document.getElementById('collab-budget')?.value || '';
+        } else {
+            data.unpaidDetail = document.getElementById('collab-unpaid-detail')?.value || '';
+        }
+    } else if (inquiryType === 'commission') {
+        data.commissionType = document.getElementById('commission-type')?.value || '';
+        if (data.commissionType === 'other') {
+            data.commissionOtherType = document.getElementById('commission-other-type')?.value || '';
+        }
+        data.isAnimated = document.getElementById('commission-animated-checkbox')?.checked || false;
+        data.detail = document.getElementById('commission-detail')?.value || '';
+        data.currency = document.getElementById('commission-currency')?.value || 'USD';
+        data.budget = document.getElementById('commission-budget')?.value || '';
+    } else if (inquiryType === 'other') {
+        data.detail = document.getElementById('other-detail')?.value || '';
+    }
+
+    return data;
+}
+
+function validateFormData(data) {
+    if (!data.inquiryType) return 'Please select an inquiry type';
+    if (!data.contact) return 'Please enter your contact info (email, Discord, or social media)';
+    
+    if (data.inquiryType === 'collaboration') {
+        if (!data.detail) return 'Please describe your project';
+        if (data.isPaid && !data.budget) return 'Please enter the estimated budget';
+    } else if (data.inquiryType === 'commission') {
+        if (!data.commissionType) return 'Please select a commission type';
+        if (data.commissionType === 'other' && !data.commissionOtherType) return 'Please specify the commission type';
+        if (!data.detail) return 'Please describe your commission request';
+        if (!data.budget) return 'Please enter the estimated budget';
+    } else if (data.inquiryType === 'other') {
+        if (!data.detail) return 'Please describe your inquiry';
+    }
+    
+    return null;
+}
+
 async function handleContactFormSubmit(event) {
     event.preventDefault();
     
-    const name = document.getElementById('modal-name-input').value.trim();
-    const email = document.getElementById('modal-email-input').value.trim();
-    const message = document.getElementById('modal-message-input').value.trim();
+    const data = collectFormData();
     
-    let errorMsg = document.getElementById('contact-form-error');
-    if (!errorMsg) {
-        errorMsg = document.createElement('p');
-        errorMsg.id = 'contact-form-error';
-        errorMsg.style.color = '#830c0e';
-        errorMsg.style.fontSize = '0.9rem';
-        errorMsg.style.marginBottom = '16px';
-        errorMsg.style.textAlign = 'center';
-        document.getElementById('contact-form').prepend(errorMsg);
-    }
+    const errorMsg = document.getElementById('contact-form-error');
+    const validationError = validateFormData(data);
     
-    if (!name || !email || !message) {
-        errorMsg.textContent = 'Please fill in all fields';
+    if (validationError) {
+        errorMsg.textContent = validationError;
         errorMsg.style.display = 'block';
         return;
     }
     
     errorMsg.style.display = 'none';
+    
     const submitBtn = document.getElementById('modal-submit-btn');
     const originalText = submitBtn.querySelector('span').textContent;
     submitBtn.disabled = true;
     submitBtn.querySelector('span').textContent = 'Sending...';
     
     try {
-        // Kirim ke backend endpoint (ganti dengan URL asli dari serverless function kamu)
-        const response = await fetch('/api/contact', {
+        const response = await fetch('/.netlify/functions/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, message })
+            body: JSON.stringify(data)
         });
         
         if (!response.ok) throw new Error('Server error');
@@ -224,23 +410,21 @@ function safelyMirrorSwapImage(swapElementId, targetSelectors) {
 // --- Data SDK ---
 async function initDataSDK() {
     const result = await window.dataSdk.init({
-        onDataChanged(data) {
-            // tidak ada update UI
-        }
+        onDataChanged(data) {}
     });
     if (!result.isOk) {
         console.error('Failed to initialize Data SDK');
     }
 }
 
-// --- Inisialisasi setelah DOM siap ---
+// --- Init ---
 document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
     initDataSDK();
     initAboutCarousel();
     syncGalleryHeight();
+    setupDynamicForm();
     
-    // Tombol utama
     document.getElementById('hero-explore-btn').addEventListener('click', () => {
         document.getElementById('work-section').scrollIntoView({ behavior: 'smooth' });
     });
@@ -253,23 +437,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.getElementById('modal-confirmation-close-btn').addEventListener('click', closeContactModal);
     
-    // Form submit (Enter)
     document.getElementById('contact-form').addEventListener('submit', handleContactFormSubmit);
     
-    // Klik di luar modal
     document.getElementById('contact-modal').addEventListener('click', (e) => {
         if (e.target === document.getElementById('contact-modal')) {
             closeContactModal();
         }
     });
-    // ESC
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && document.getElementById('contact-modal').classList.contains('open')) {
             closeContactModal();
         }
     });
     
-    // Carousel & navigasi proyek
     projectIds.forEach(projectId => {
         const row = document.querySelector(`.gallery-row[data-project-id="${projectId}"]`);
         if (!row) return;
@@ -284,7 +464,6 @@ document.addEventListener('DOMContentLoaded', () => {
         img.addEventListener('load', syncGalleryHeight);
     });
     
-    // Mirror swap images
     safelyMirrorSwapImage('swap-project-1-image-1', ['.gallery-row[data-project-id="project-1"] .carousel-wrap img:nth-child(1)']);
     safelyMirrorSwapImage('swap-project-1-image-2', ['.gallery-row[data-project-id="project-1"] .carousel-wrap img:nth-child(2)']);
     safelyMirrorSwapImage('swap-first-project-image-3', ['.gallery-row[data-project-id="project-1"] .carousel-wrap img:nth-child(3)']);
@@ -298,7 +477,6 @@ document.addEventListener('DOMContentLoaded', () => {
     safelyMirrorSwapImage('swap-project-4-image-2', ['.gallery-row[data-project-id="project-4"] .carousel-wrap img:nth-child(2)']);
     safelyMirrorSwapImage('swap-project-4-image-3', ['.gallery-row[data-project-id="project-4"] .carousel-wrap img:nth-child(3)']);
     
-    // Reveal animations
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.reveal-el').forEach(el => el.classList.add('revealed'));
     } else {
