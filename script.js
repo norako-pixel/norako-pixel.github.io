@@ -225,66 +225,126 @@ function generateOtherFields() {
 function setupDynamicForm() {
     const inquiryType = document.getElementById('inquiry-type');
     const dynamicFields = document.getElementById('dynamic-fields');
+    const contactInfoFields = document.getElementById('contact-info-fields');
+    const submitBtn = document.getElementById('modal-submit-btn');
 
     function renderFields() {
         const type = inquiryType.value;
+        
+        // Reset
+        dynamicFields.innerHTML = '';
+        
         if (type === 'collaboration') {
             dynamicFields.innerHTML = generateCollaborationFields();
             setupCollaborationListeners();
+            contactInfoFields.style.display = 'block';
+            submitBtn.style.display = 'block';
         } else if (type === 'commission') {
             dynamicFields.innerHTML = generateCommissionFields();
             setupCommissionListeners();
+            contactInfoFields.style.display = 'block';
+            submitBtn.style.display = 'block';
         } else if (type === 'other') {
             dynamicFields.innerHTML = generateOtherFields();
+            contactInfoFields.style.display = 'block';
+            submitBtn.style.display = 'block';
         } else {
-            dynamicFields.innerHTML = '';
+            contactInfoFields.style.display = 'none';
+            submitBtn.style.display = 'none';
         }
     }
 
     inquiryType.addEventListener('change', renderFields);
 }
 
-function setupCollaborationListeners() {
-    const paidCheckbox = document.getElementById('collab-paid-checkbox');
-    const budgetWrap = document.getElementById('collab-budget-wrap');
-    const unpaidWrap = document.getElementById('collab-unpaid-wrap');
-
-    if (paidCheckbox) {
-        paidCheckbox.addEventListener('change', () => {
-            if (paidCheckbox.checked) {
-                budgetWrap.style.display = 'block';
-                unpaidWrap.style.display = 'none';
-            } else {
-                budgetWrap.style.display = 'none';
-                unpaidWrap.style.display = 'block';
-            }
-        });
-        budgetWrap.style.display = 'none';
-        unpaidWrap.style.display = 'block';
-    }
+function generateCollaborationFields() {
+    return `
+        <div style="margin-bottom:20px;">
+            <label for="collab-detail" class="typo-h5" style="display:block; margin-bottom:8px;">Tell me about the project</label>
+            <textarea id="collab-detail" placeholder="What's the idea? Goals, timeline, scope — spill the details!" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:100px; resize:vertical;"></textarea>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label class="typo-h5" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="collab-paid-checkbox" style="width:18px; height:18px; cursor:pointer;">
+                This is a paid collaboration
+            </label>
+        </div>
+        <div id="collab-budget-wrap" style="display:none; margin-bottom:20px;">
+            <label for="collab-budget" class="typo-h5" style="display:block; margin-bottom:8px;">Budget range</label>
+            <div style="display:flex; gap:8px;">
+                <select id="collab-currency" style="padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="IDR">IDR</option>
+                    <option value="GBP">GBP</option>
+                </select>
+                <input type="number" id="collab-budget" placeholder="Amount" style="flex:1; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+            </div>
+        </div>
+        <div id="collab-unpaid-wrap" style="display:none; margin-bottom:20px;">
+            <label for="collab-unpaid-detail" class="typo-h5" style="display:block; margin-bottom:8px;">What's in it for both of us?</label>
+            <textarea id="collab-unpaid-detail" placeholder="e.g., exposure, cross-promo, trade, or anything else you can offer" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:80px; resize:vertical;"></textarea>
+        </div>
+    `;
 }
 
-function setupCommissionListeners() {
-    const commissionType = document.getElementById('commission-type');
-    const otherWrap = document.getElementById('commission-other-wrap');
+function generateCommissionFields() {
+    return `
+        <div style="margin-bottom:20px;">
+            <label for="commission-type" class="typo-h5" style="display:block; margin-bottom:8px;">What kind of work do you need?</label>
+            <select id="commission-type" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+                <option value="">Pick one...</option>
+                <option value="character">Character</option>
+                <option value="environment">Environment</option>
+                <option value="items-icons">Items / Icons</option>
+                <option value="ui-ux">UI / UX</option>
+                <option value="other">Something else</option>
+            </select>
+        </div>
+        <div id="commission-other-wrap" style="display:none; margin-bottom:20px;">
+            <label for="commission-other-type" class="typo-h5" style="display:block; margin-bottom:8px;">What kind exactly?</label>
+            <input type="text" id="commission-other-type" placeholder="e.g., Animation, 3D Model, Motion Graphics..." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+        </div>
+        <div style="margin-bottom:20px;">
+            <label class="typo-h5" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="commission-animated-checkbox" style="width:18px; height:18px; cursor:pointer;">
+                This needs animation
+            </label>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label for="commission-detail" class="typo-h5" style="display:block; margin-bottom:8px;">The nitty-gritty</label>
+            <textarea id="commission-detail" placeholder="Lay it all out for me:&#10;• What should it look like? Describe the vibe, subject, style&#10;• Canvas size or resolution&#10;• If animated — what moves? Duration? Framerate?&#10;• References or moodboard links are super helpful&#10;• Got a deadline? Let me know!" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:140px; resize:vertical;"></textarea>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label for="commission-budget" class="typo-h5" style="display:block; margin-bottom:8px;">Your budget</label>
+            <div style="display:flex; gap:8px;">
+                <select id="commission-currency" style="padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="IDR">IDR</option>
+                    <option value="GBP">GBP</option>
+                </select>
+                <input type="number" id="commission-budget" placeholder="Amount" style="flex:1; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+            </div>
+        </div>
+    `;
+}
 
-    if (commissionType) {
-        commissionType.addEventListener('change', () => {
-            if (commissionType.value === 'other') {
-                otherWrap.style.display = 'block';
-            } else {
-                otherWrap.style.display = 'none';
-            }
-        });
-        otherWrap.style.display = 'none';
-    }
+function generateOtherFields() {
+    return `
+        <div style="margin-bottom:20px;">
+            <label for="other-detail" class="typo-h5" style="display:block; margin-bottom:8px;">What's on your mind?</label>
+            <textarea id="other-detail" placeholder="Anything goes — just tell me what you're looking for and I'll let you know if I can help." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; min-height:120px; resize:vertical;"></textarea>
+        </div>
+    `;
 }
 
 function collectFormData() {
     const inquiryType = document.getElementById('inquiry-type').value;
+    const name = document.getElementById('modal-name-input').value.trim();
     const contact = document.getElementById('modal-contact-input').value.trim();
     
-    let data = { inquiryType, contact };
+    let data = { inquiryType, name, contact };
 
     if (inquiryType === 'collaboration') {
         data.detail = document.getElementById('collab-detail')?.value || '';
@@ -313,22 +373,37 @@ function collectFormData() {
 }
 
 function validateFormData(data) {
-    if (!data.inquiryType) return 'Please select an inquiry type';
-    if (!data.contact) return 'Please enter your contact info (email, Discord, or social media)';
+    if (!data.inquiryType) return 'Please pick an inquiry type first';
+    if (!data.name) return 'What should I call you?';
+    if (!data.contact) return 'I need a way to reach you — email, Discord, or Instagram works';
     
     if (data.inquiryType === 'collaboration') {
-        if (!data.detail) return 'Please describe your project';
-        if (data.isPaid && !data.budget) return 'Please enter the estimated budget';
+        if (!data.detail) return 'Give me a quick rundown of the project';
+        if (data.isPaid && !data.budget) return 'What\'s the budget looking like?';
     } else if (data.inquiryType === 'commission') {
-        if (!data.commissionType) return 'Please select a commission type';
-        if (data.commissionType === 'other' && !data.commissionOtherType) return 'Please specify the commission type';
-        if (!data.detail) return 'Please describe your commission request';
-        if (!data.budget) return 'Please enter the estimated budget';
+        if (!data.commissionType) return 'What kind of work is it?';
+        if (data.commissionType === 'other' && !data.commissionOtherType) return 'Can you specify the type of work?';
+        if (!data.detail) return 'I need some details to work with';
+        if (!data.budget) return 'What budget range are we talking?';
     } else if (data.inquiryType === 'other') {
-        if (!data.detail) return 'Please describe your inquiry';
+        if (!data.detail) return 'Tell me a bit about what you need';
     }
     
     return null;
+}
+
+function closeContactModal() {
+    const modal = document.getElementById('contact-modal');
+    modal.classList.remove('open');
+    setTimeout(() => {
+        document.getElementById('modal-form-view').style.display = 'block';
+        document.getElementById('modal-confirmation-view').style.display = 'none';
+        document.getElementById('contact-form').reset();
+        document.getElementById('dynamic-fields').innerHTML = '';
+        document.getElementById('contact-info-fields').style.display = 'none';
+        document.getElementById('modal-submit-btn').style.display = 'none';
+        document.getElementById('inquiry-type').value = '';
+    }, 300);
 }
 
 async function handleContactFormSubmit(event) {
