@@ -433,6 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('modal-close-btn').addEventListener('click', closeContactModal);
     document.getElementById('modal-confirmation-close-btn').addEventListener('click', closeContactModal);
     
+    // HANYA ini — jangan ada listener click pada modal-submit-btn
     document.getElementById('contact-form').addEventListener('submit', handleContactFormSubmit);
     
     document.getElementById('contact-modal').addEventListener('click', (e) => {
