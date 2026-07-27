@@ -431,10 +431,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('hero-contact-btn').addEventListener('click', openContactModal);
     document.getElementById('contact-open-btn').addEventListener('click', openContactModal);
     document.getElementById('modal-close-btn').addEventListener('click', closeContactModal);
-    document.getElementById('modal-submit-btn').addEventListener('click', (e) => {
-        e.preventDefault();
-        handleContactFormSubmit(e);
-    });
     document.getElementById('modal-confirmation-close-btn').addEventListener('click', closeContactModal);
     
     document.getElementById('contact-form').addEventListener('submit', handleContactFormSubmit);
