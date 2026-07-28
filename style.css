@@ -1,7 +1,6 @@
 @font-face {
-    font-family: 'Retrogression';
-    src: url('fonts/Retrogression-Regular.otf') format('opentype'),
-         url('fonts/Retrogression-Regular.ttf') format('truetype');
+    font-family: 'Alagard';
+    src: url('fonts/alagard.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
