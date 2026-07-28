@@ -1,249 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260727-05-609cca1"}');</script>
-  <script src="/_sdk/728f18890c0241e5.telemetry_sdk.js" integrity="sha512-cMy0xd29wRWs8nyV19fws/+pwQ0u98A3fewCalZ/OWXQXUwzmcx7jKUuZ511uTJlUe1gP0Undii48zuekOylMw=="></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Creative Portfolio</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>Pixel Art Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="style.css">
-  <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" type="text/javascript" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
-  <script src="/_sdk/6030e540d4419216.resizing_sdk.js" type="text/javascript" integrity="sha512-b5KWzyoXsbWP4smq4sftIi6Kts4YVBpBsz0BwCViwbBJkK64a3/Z6ZMdWA+qnplNcXw4mhZeqvQi3mOosiRJdA=="></script>
 </head>
-<body data-template-id="__page-root">
+<body>
 
-<!-- HERO -->
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="navbar-logo">nora ko</a>
+
+    <button class="navbar-toggle" id="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i data-lucide="menu" class="icon-menu"></i>
+      <i data-lucide="x" class="icon-close" style="display:none;"></i>
+    </button>
+
+    <div class="navbar-links" id="navbar-links">
+      <a href="#backgrounds" class="navbar-link">Backgrounds</a>
+      <a href="#asset-design" class="navbar-link">Assets</a>
+      <a href="#characters" class="navbar-link">Characters</a>
+      <a href="#vfx" class="navbar-link">VFX</a>
+      <a href="#personal-project" class="navbar-link">Personal</a>
+      <a href="#" class="navbar-link navbar-cta" id="navbar-contact-btn">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
 <section class="hero-section" aria-label="Hero">
-  <div class="hero-content reveal-el">
-    <h1 class="hero-title" data-template-id="hero-title" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 900; font-style: normal; font-size: 373px;">portfolio</h1>
-    <div class="hero-container">
-      <p class="hero-name" data-template-id="hero-name" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal; font-size: 40px;">     kai gwan </p>
-    </div>
-    <div class="hero-buttons">
-      <button class="btn-outline" data-template-id="hero-explore" id="hero-explore-btn" style="background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500;">
-        <span data-template-id="hero-explore-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 15px;">Explore</span>
-      </button>
-      <button class="btn-outline" data-template-id="hero-contact" id="hero-contact-btn" style="text-decoration: none; display: inline-flex; background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500;">
-        <span data-template-id="hero-contact-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Contact</span>
-      </button>
-    </div>
-  </div>
+  <h1 class="hero-title reveal-el">PORTFOLIO</h1>
+  <p class="hero-name reveal-el">nora ko &nbsp;|&nbsp; pixel artist</p>
+
+  <!-- GANTI src dengan hero image kamu -->
   <div class="hero-image-wrap reveal-el">
-    <img data-template-id="hero-portrait" loading="lazy" class="canva-image" src="canva://MAFDcQCyPbQ/1" alt="Female Hand with Stickers Holding a Cosmetic Tube">
-    <div class="hero-backdrop"></div>
+    <img src="images/hero/hero-image.png" alt="Hero illustration">
   </div>
 </section>
 
-<!-- WORK GALLERY -->
-<section id="work-section" style="background:var(--white); padding: 64px 40px; position: relative;" aria-label="Work">
-  <div id="gallery-container" style="position: relative; width: 100%; display: block;">
+<!--
+====================================================================
+  CARA NAMBAH GAMBAR DI SETIAP SECTION DI BAWAH:
+  1. Cari section dengan id yang sesuai (contoh: #backgrounds)
+  2. Copy 1 blok <figure> yang ada di section itu
+  3. Ganti src gambar (upload ke folder images/ di GitHub repo kamu)
+  4. Ganti alt text
+====================================================================
+-->
 
-    <div class="gallery-row is-active" data-project-id="project-1">
-      <div class="project-text-col">
-        <h3 class="typo-h2" data-template-id="project-1-name" style="font-size: 40px; margin-bottom: 12px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Glam Makeup</h3>
-        <div class="project-tags-container">
-          <span class="project-tag-pill canva-tag" data-template-id="project-1-tag-1" style="background: rgb(134, 206, 254); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">BRANDING</span>
-          <span class="project-tag-pill canva-tag" data-template-id="project-1-tag-2" style="background: rgb(227, 233, 109); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">IDENTITY</span>
-        </div>
-        <div class="project-expanded">
-          <div data-template-id="project-1-details" style="font-size: 16px; line-height: 1.7; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Brand identity and art direction for Glam Makeup, a cosmetics brand specializing in long-wear adhesive for face gems. Developed a complete visual system including logo design, packaging concepts, and campaign art direction. The design celebrates expressive, joy-driven visuals that capture the brand's playful spirit and premium positioning in the cosmetics market. Created cohesive brand guidelines spanning packaging, labeling, and digital applications.</div>
-        </div>
-        <div class="project-nav-wrap">
-          <div style="display: flex; gap: 12px; align-items: center;">
-            <button class="next-project-btn prev-btn" aria-label="Previous project"><span class="nav-pill"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span data-template-id="project-1-prev" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Previous</span></span></button>
-            <button class="next-project-btn next-btn" aria-label="Next project"><span class="nav-pill"><span data-template-id="project-1-next" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Next</span><i data-lucide="arrow-right" style="width:16px;height:16px;"></i></span></button>
-          </div>
-        </div>
-        <div style="visibility: hidden; height: 60px;"></div>
-      </div>
-      <div class="project-media-col">
-        <div class="carousel-wrap">
-          <img data-template-id="swap-project-1-image-1" loading="lazy" class="carousel-active canva-image" src="canva://MAFDcaw91tM/1" alt="Happy Woman with Gems and Plaster on Face">
-          <img data-template-id="swap-project-1-image-2" loading="lazy" class="canva-image" src="canva://MAFDcbaaL_U/1" alt="Female Hand with Colorful Stickers Holding a Lip Gloss">
-          <img data-template-id="swap-first-project-image-3" loading="lazy" class="canva-image" src="canva://MAFDcSaeIGA/1" alt="Woman Applying Mascara on Her Female Friend's Lashes">
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow left-arrow" aria-label="Previous image"><i data-lucide="chevron-left" style="width:20px;height:20px;"></i></button>
-          <button class="carousel-arrow right-arrow" aria-label="Next image"><i data-lucide="chevron-right" style="width:20px;height:20px;"></i></button>
-        </div>
-      </div>
-    </div>
+<!-- ===================== BACKGROUNDS ===================== -->
+<section id="backgrounds" class="portfolio-section">
+  <h2 class="section-title reveal-el">Backgrounds</h2>
+  <p class="section-subtitle reveal-el">Environment illustrations & scene backdrops</p>
 
-    <div class="gallery-row is-next" data-project-id="project-2">
-      <div class="project-text-col">
-        <h3 class="typo-h2" data-template-id="project-2-name" style="font-size: 40px; margin-bottom: 12px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Pop Cosmetics</h3>
-        <div class="project-tags-container">
-          <span class="project-tag-pill canva-tag" data-template-id="project-2-tag-1" style="background: rgb(134, 206, 254); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">BRANDING</span>
-          <span class="project-tag-pill canva-tag" data-template-id="project-2-tag-2" style="background: rgb(227, 233, 109); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">IDENTITY</span>
-        </div>
-        <div class="project-expanded">
-          <div data-template-id="project-2-details" style="font-size: 16px; line-height: 1.7; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Brand identity and visual direction for Pop Cosmetics. Developed a cohesive design system that balances playful energy with premium positioning. Created campaign art direction featuring bold typography, vibrant color palettes, and dynamic photography that resonates with a modern, diverse audience.</div>
-        </div>
-        <div class="project-nav-wrap">
-          <div style="display: flex; gap: 12px; align-items: center;">
-            <button class="next-project-btn prev-btn" aria-label="Previous project"><span class="nav-pill"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span data-template-id="project-2-prev" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Previous</span></span></button>
-            <button class="next-project-btn next-btn" aria-label="Next project"><span class="nav-pill"><span data-template-id="project-2-next" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Next</span><i data-lucide="arrow-right" style="width:16px;height:16px;"></i></span></button>
-          </div>
-        </div>
-        <div style="visibility: hidden; height: 60px;"></div>
-      </div>
-      <div class="project-media-col">
-        <div class="carousel-wrap">
-          <img data-template-id="swap-project-2-image-1" loading="lazy" class="carousel-active canva-image" src="canva://MAFDcZWHl_8/1" alt="Woman Applying Yellow Eyeshadow">
-          <img data-template-id="swap-project-2-image-2" loading="lazy" class="canva-image" src="canva://MAFDcbBl4DM/1" alt="Two Happy Diverse Women in Colorful Makeup">
-          <img data-template-id="swap-project-2-image-3" loading="lazy" class="canva-image" src="canva://MAFDca5IOwo/1" alt="Woman with Face Jewels Under Her Eyes">
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow left-arrow" aria-label="Previous image"><i data-lucide="chevron-left" style="width:20px;height:20px;"></i></button>
-          <button class="carousel-arrow right-arrow" aria-label="Next image"><i data-lucide="chevron-right" style="width:20px;height:20px;"></i></button>
-        </div>
-      </div>
-    </div>
+  <div class="gallery-large reveal-el">
+    <figure><img src="images/backgrounds/bg-01.png" alt="Background artwork" loading="lazy"></figure>
+    <figure><img src="images/backgrounds/bg-02.png" alt="Background artwork" loading="lazy"></figure>
+  </div>
 
-    <div class="gallery-row is-next" data-project-id="project-3">
-      <div class="project-text-col">
-        <h3 class="typo-h2" data-template-id="project-3-name" style="font-size: 40px; margin-bottom: 12px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Cloudlet Tech</h3>
-        <div class="project-tags-container">
-          <span class="project-tag-pill canva-tag" data-template-id="project-3-tag-1" style="background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">PACKAGING</span>
-          <span class="project-tag-pill canva-tag" data-template-id="project-3-tag-2" style="background: rgb(134, 206, 254); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">BRANDING</span>
-        </div>
-        <div class="project-expanded">
-          <div data-template-id="project-3-details" style="font-size: 16px; line-height: 1.7; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Brand identity and website design for Cloudlet Tech, a lifestyle tech brand. Developed a gradient-led visual direction with responsive web UI and vibrant campaign imagery that captures the energy and innovation of the brand. Created a cohesive design system balancing modern aesthetics with functional usability across digital and print applications.</div>
-        </div>
-        <div class="project-nav-wrap">
-          <div style="display: flex; gap: 12px; align-items: center;">
-            <button class="next-project-btn prev-btn" aria-label="Previous project"><span class="nav-pill"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span data-template-id="project-3-prev" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Previous</span></span></button>
-            <button class="next-project-btn next-btn" aria-label="Next project"><span class="nav-pill"><span data-template-id="project-3-next" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Next</span><i data-lucide="arrow-right" style="width:16px;height:16px;"></i></span></button>
-          </div>
-        </div>
-        <div style="visibility: hidden; height: 60px;"></div>
-      </div>
-      <div class="project-media-col">
-        <div class="carousel-wrap">
-          <img data-template-id="swap-project-3-image-1" loading="lazy" class="carousel-active canva-image" src="canva://MAFf8VJJ_a4/1" alt="High Flash Casual Older and Younger Woman Wearing Headphones">
-          <img data-template-id="swap-project-3-image-2" loading="lazy" class="canva-image" src="canva://MAFf8otwArU/1" alt="High Flash Casual Tech Older Woman Surrounded by Smartphones">
-          <img data-template-id="swap-project-3-image-3" loading="lazy" class="canva-image" src="canva://MAFf8jGnRuE/1" alt="High Flash Casual Tech Group Holding Phones to Their Ears">
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow left-arrow" aria-label="Previous image"><i data-lucide="chevron-left" style="width:20px;height:20px;"></i></button>
-          <button class="carousel-arrow right-arrow" aria-label="Next image"><i data-lucide="chevron-right" style="width:20px;height:20px;"></i></button>
-        </div>
-      </div>
-    </div>
+  <div class="gallery-large gallery-large-wide reveal-el">
+    <figure><img src="images/backgrounds/bg-03.png" alt="Background artwork" loading="lazy"></figure>
+  </div>
 
-    <div class="gallery-row is-next" data-project-id="project-4">
-      <div class="project-text-col">
-        <h3 class="typo-h2" data-template-id="project-4-name" style="font-size: 40px; margin-bottom: 12px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Radiant Beauty</h3>
-        <div class="project-tags-container">
-          <span class="project-tag-pill canva-tag" data-template-id="project-4-tag-1" style="background: rgb(134, 206, 254); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">BRANDING</span>
-          <span class="project-tag-pill canva-tag" data-template-id="project-4-tag-2" style="background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 700; font-style: normal; font-size: 10px;">PACKAGING</span>
-        </div>
-        <div class="project-expanded">
-          <div data-template-id="project-4-details" style="font-size: 16px; line-height: 1.7; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Brand identity and packaging design for Radiant Beauty, a luxury makeup tools and accessories brand. Developed a bold, vibrant color direction with precision art direction reflecting craftsmanship and quality. Created a cohesive visual system across packaging, labeling, and marketing collateral that elevates the brand positioning while resonating with beauty enthusiasts seeking premium tools and accessories.</div>
-        </div>
-        <div class="project-nav-wrap">
-          <div style="display: flex; gap: 12px; align-items: center;">
-            <button class="next-project-btn prev-btn" aria-label="Previous project"><span class="nav-pill"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span data-template-id="project-4-prev" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Previous</span></span></button>
-            <button class="next-project-btn next-btn" aria-label="Next project"><span class="nav-pill"><span data-template-id="project-4-next" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Next</span><i data-lucide="arrow-right" style="width:16px;height:16px;"></i></span></button>
-          </div>
-        </div>
-        <div style="visibility: hidden; height: 60px;"></div>
-      </div>
-      <div class="project-media-col">
-        <div class="carousel-wrap">
-          <img data-template-id="swap-project-4-image-1" loading="lazy" class="carousel-active canva-image" src="canva://MAEhtLmL15A/1" alt="Purple Tube of Facial Cream on Orange Background">
-          <img data-template-id="swap-project-4-image-2" loading="lazy" class="canva-image" src="canva://MAEhtM4e5Io/1" alt="Colorful Eyeshadow Palette Flatlay">
-          <img data-template-id="swap-project-4-image-3" loading="lazy" class="canva-image" src="canva://MAEhtG2Q1kE/1" alt="Composition of Cosmetic Products on Pink Background">
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow left-arrow" aria-label="Previous image"><i data-lucide="chevron-left" style="width:20px;height:20px;"></i></button>
-          <button class="carousel-arrow right-arrow" aria-label="Next image"><i data-lucide="chevron-right" style="width:20px;height:20px;"></i></button>
-        </div>
-      </div>
-    </div>
-
+  <div class="gallery-large reveal-el">
+    <figure><img src="images/backgrounds/bg-04.png" alt="Background artwork" loading="lazy"></figure>
+    <figure><img src="images/backgrounds/bg-05.png" alt="Background artwork" loading="lazy"></figure>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section style="background-color: #ffffff !important; background-image: linear-gradient(to bottom, #f39ed9 0%, rgba(255,255,255,0) 100%) !important; padding: 64px 24px;" aria-label="About">
-  <div style="max-width:100%; padding: 0 40px; margin:0 auto;">
-    <h2 class="typo-h2 reveal-el" data-template-id="about-headline" style="width: 100%; display: block; text-align: center; font-size: 183px; margin-bottom: 32px; color: rgb(131, 12, 14); letter-spacing: -0.08em; font-family: Okomito; font-weight: 900; font-style: normal;">Visual Storyteller</h2>
-    <div class="about-grid">
-      <div class="about-text about-exp reveal-el" style="transition-delay:0.05s">
-        <p class="typo-h2" data-template-id="about-exp-title" style="margin-bottom: 8px; font-size: 40px; letter-spacing: -0.05em; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Experience</p>
-        <p class="about-subtitle" data-template-id="about-exp-subtitle" style="margin-top: 10px; margin-bottom: 8px; color: rgb(131, 12, 14); font-weight: 700; font-size: 13px;"></p>
-        <p data-template-id="about-exp-body" style="font-size: 16px; line-height: 1.1; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Senior Designer at Concept Media (2021–Present)
+<!-- ===================== ASSET DESIGN ===================== -->
+<section id="asset-design" class="portfolio-section">
+  <h2 class="section-title reveal-el">Asset Design</h2>
+  <p class="section-subtitle reveal-el">Props, icons, and environment pieces</p>
 
-Lead Visual Designer at Dynamic Agency (2018–2021)
-
-Junior Designer at Vivid Design (2016–2018)</p>
-      </div>
-      <div class="about-text about-edu reveal-el" style="transition-delay:0.1s">
-        <p class="typo-h2" data-template-id="about-edu-title" style="margin-bottom: 8px; color: rgb(131, 12, 14); font-size: 40px; letter-spacing: -0.05em; font-family: Okomito; font-weight: 300; font-style: normal;">Education</p>
-        <p class="about-subtitle" data-template-id="about-edu-subtitle" style="margin-top: 10px; margin-bottom: 8px; color: rgb(131, 12, 14); font-weight: 700; font-size: 13px;"></p>
-        <p data-template-id="about-edu-body" style="font-size: 16px; line-height: 1.1; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">MFA Graphic Design, South Academy of Design (2016)
-
-BFA Visual Communication, Southwest University of Art and Design (2014)</p>
-      </div>
-      <div class="about-text about-clients reveal-el" style="transition-delay:0.15s">
-        <p class="typo-h2" data-template-id="about-clients-title" style="margin-bottom: 8px; color: rgb(131, 12, 14); font-size: 40px; letter-spacing: -0.05em; font-family: Okomito; font-weight: 300; font-style: normal;">Clients</p>
-        <p data-template-id="about-clients-body" style="font-size: 16px; line-height: 1.1; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Circuit Systems
-Harvest Grocer
-Fashion Foundry
-Wares
-Radiant Skincare
-Clean Beauty
-Pop Cosmetics</p>
-      </div>
-      <div class="about-text about-contact reveal-el" style="transition-delay:0.2s">
-        <p class="typo-h2" data-template-id="about-contact-title" style="margin-bottom: 8px; font-size: 40px; letter-spacing: -0.05em; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">Contact</p>
-        <p class="about-subtitle" data-template-id="about-contact-subtitle" style="margin-top: 10px; margin-bottom: 8px; color: rgb(131, 12, 14); font-weight: 700; font-size: 13px;"></p>
-        <p data-template-id="about-contact-body" style="font-size: 16px; line-height: 1.1; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 300; font-style: normal;">hello@reallygreatsite.com 
-
-Based in Brooklyn, NY
-
-Open to freelance work and collaboration projects</p>
-      </div>
-      <div style="display: flex; gap: 12px; margin-top: 24px; justify-content: center; grid-column: 1 / -1;">
-        <button id="about-prev-btn" class="carousel-arrow" style="width: 44px; height: 44px; padding: 0; background: var(--pink); border: none; cursor: pointer; color: #830c0e; border-radius: 50%; transition: background 0.2s;" aria-label="Previous about card"><i data-lucide="chevron-left" style="width:20px;height:20px;"></i></button>
-        <button id="about-next-btn" class="carousel-arrow" style="width: 44px; height: 44px; padding: 0; background: var(--pink); border: none; cursor: pointer; color: #830c0e; border-radius: 50%; transition: background 0.2s;" aria-label="Next about card"><i data-lucide="chevron-right" style="width:20px;height:20px;"></i></button>
-      </div>
-      <div id="about-mobile-nav" style="display: none;"></div>
-    </div>
+  <div class="gallery-grid-small reveal-el">
+    <figure><img src="images/assets/asset-01.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-02.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-03.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-04.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-05.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-06.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-07.png" alt="Asset" loading="lazy"></figure>
+    <figure><img src="images/assets/asset-08.png" alt="Asset" loading="lazy"></figure>
+    <!-- Tambah <figure> lagi sesuai jumlah asset kamu -->
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-section" aria-label="Contact">
-  <div class="contact-inner">
-    <h2 class="typo-h1 reveal-el" data-template-id="contact-headline" style="font-size: 184px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 900; font-style: normal;">Contact </h2>
-    <div class="reveal-el" style="transition-delay:0.1s">
-      <button class="btn-outline" data-template-id="contact-button" id="contact-open-btn" style="background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500;">
-        <span data-template-id="contact-button-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Get in touch</span>
-      </button>
-    </div>
+<!-- ===================== CHARACTERS ===================== -->
+<section id="characters" class="portfolio-section">
+  <h2 class="section-title reveal-el">Characters</h2>
+  <p class="section-subtitle reveal-el">Character turnarounds & sprite work</p>
+
+  <div class="gallery-row-strip reveal-el">
+    <figure><img src="images/characters/char-01.png" alt="Character sprite" loading="lazy"></figure>
+    <figure><img src="images/characters/char-02.png" alt="Character sprite" loading="lazy"></figure>
+    <figure><img src="images/characters/char-03.png" alt="Character sprite" loading="lazy"></figure>
+    <figure><img src="images/characters/char-04.png" alt="Character sprite" loading="lazy"></figure>
+    <figure><img src="images/characters/char-05.png" alt="Character sprite" loading="lazy"></figure>
+    <!-- Tambah <figure> lagi buat baris karakter yang sama -->
+  </div>
+
+  <div class="gallery-row-strip reveal-el">
+    <figure><img src="images/characters/char-06.png" alt="Character sprite" loading="lazy"></figure>
+    <figure><img src="images/characters/char-07.png" alt="Character sprite" loading="lazy"></figure>
+    <figure><img src="images/characters/char-08.png" alt="Character sprite" loading="lazy"></figure>
+    <!-- Baris baru buat set karakter berikutnya -->
   </div>
 </section>
 
-<!-- MODAL -->
+<!-- ===================== VFX ===================== -->
+<section id="vfx" class="portfolio-section">
+  <h2 class="section-title reveal-el">VFX</h2>
+  <p class="section-subtitle reveal-el">Animated effects & motion pieces</p>
+
+  <div class="gallery-row-strip reveal-el">
+    <figure><img src="images/vfx/vfx-01.gif" alt="VFX animation" loading="lazy"></figure>
+    <figure><img src="images/vfx/vfx-02.gif" alt="VFX animation" loading="lazy"></figure>
+    <figure><img src="images/vfx/vfx-03.gif" alt="VFX animation" loading="lazy"></figure>
+  </div>
+  <p class="section-note reveal-el">Tip: pakai file .gif atau .webp animasi supaya efeknya kelihatan bergerak langsung di halaman.</p>
+</section>
+
+<!-- ===================== PERSONAL PROJECT ===================== -->
+<section id="personal-project" class="portfolio-section">
+  <h2 class="section-title reveal-el">Personal Project</h2>
+  <p class="section-subtitle reveal-el">Studies, sketches, and passion pieces</p>
+
+  <div class="gallery-mosaic reveal-el">
+    <figure><img src="images/personal/p-01.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-02.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-03.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-04.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-05.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-06.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-07.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-08.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-09.png" alt="Personal artwork" loading="lazy"></figure>
+    <figure><img src="images/personal/p-10.png" alt="Personal artwork" loading="lazy"></figure>
+    <!-- Tambah <figure> sebanyak yang kamu mau -->
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="contact-section" aria-label="Contact">
+  <h2 class="section-title reveal-el" style="color: var(--cream);">Contact</h2>
+  <p class="hero-name reveal-el" style="color: var(--cream);">nora ko &nbsp;|&nbsp; pixel artist</p>
+  <button class="btn-outline reveal-el" id="contact-open-btn"><span>Get in touch</span></button>
+</section>
+
+<!-- ===================== MODAL ===================== -->
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
-  <div class="modal-box" style="max-width: 520px;">
-    <button class="modal-close-x" id="modal-close-btn" aria-label="Close modal"><i data-lucide="x" style="width:24px;height:24px;"></i></button>
-    
-    <!-- Form View -->
+  <div class="modal-box">
+    <button class="modal-close-x" id="modal-close-btn" aria-label="Close modal"><i data-lucide="x"></i></button>
+
     <div id="modal-form-view">
-      <h3 class="typo-h3" id="modal-title-el" data-template-id="modal-title" style="font-size: 27px; margin-bottom: 8px; color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal;">Let's work together</h3>
-      <p style="font-size:0.9rem; color:#888; margin-bottom:24px; font-family:'Okomito',sans-serif;">Tell me what you're looking for — I'll get back to you within 48 hours.</p>
-      
+      <h3 class="typo-h3" id="modal-title-el">Let's work together</h3>
+      <p class="modal-subtitle">Tell me what you're looking for — I'll get back to you within 48 hours.</p>
+
       <form id="contact-form">
-        <!-- Inquiry Type -->
-        <div style="margin-bottom:20px;">
-          <label for="inquiry-type" class="typo-h5" style="display:block; margin-bottom:8px;">What are you interested in?</label>
-          <select id="inquiry-type" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem; background:white;">
+        <div class="form-field">
+          <label for="inquiry-type" class="typo-h5 form-label">What are you interested in?</label>
+          <select id="inquiry-type" class="form-input">
             <option value="">Choose one...</option>
             <option value="collaboration">Collaboration</option>
             <option value="commission">Commission</option>
@@ -251,58 +172,35 @@ Open to freelance work and collaboration projects</p>
           </select>
         </div>
 
-        <!-- Dynamic Fields Container -->
         <div id="dynamic-fields"></div>
 
-        <!-- Name & Contact (muncul setelah pilih tipe) -->
         <div id="contact-info-fields" style="display:none;">
-          <div style="margin-bottom:20px;">
-            <label for="modal-name-input" class="typo-h5" style="display:block; margin-bottom:8px;">Your name</label>
-            <input type="text" id="modal-name-input" placeholder="What should I call you?" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+          <div class="form-field">
+            <label for="modal-name-input" class="typo-h5 form-label">Your name</label>
+            <input type="text" id="modal-name-input" class="form-input" placeholder="What should I call you?">
           </div>
-          <div style="margin-bottom:20px;">
-            <label for="modal-contact-input" class="typo-h5" style="display:block; margin-bottom:8px;">How can I reach you? <span style="font-weight:400; font-size:0.7rem; color:#999;">(pick one)</span></label>
-            <input type="text" id="modal-contact-input" placeholder="Email, Discord, or Instagram — whatever works" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; font-family:'Okomito',sans-serif; font-size:1rem;">
+          <div class="form-field">
+            <label for="modal-contact-input" class="typo-h5 form-label">How can I reach you? <span class="optional-tag">(pick one)</span></label>
+            <input type="text" id="modal-contact-input" class="form-input" placeholder="Email, Discord, or Instagram — whatever works">
           </div>
         </div>
 
-        <!-- Error Message -->
-        <p id="contact-form-error" style="display:none; color:#830c0e; font-size:0.9rem; margin-bottom:16px; text-align:center;"></p>
+        <p id="contact-form-error" class="form-error"></p>
 
-        <!-- Submit -->
-        <button type="submit" class="btn-outline" data-template-id="modal-submit" id="modal-submit-btn" style="width: 100%; background: rgb(243, 158, 217); color: rgb(131, 12, 14); font-weight: 500; display:none;">
-          <span data-template-id="modal-submit-text" style="color: rgb(131, 12, 14); font-family: Okomito; font-weight: 500; font-style: normal; font-size: 16px;">Send message</span>
+        <button type="submit" class="btn-outline" id="modal-submit-btn" style="width:100%; display:none;">
+          <span>Send message</span>
         </button>
       </form>
     </div>
 
-    <!-- Confirmation View -->
     <div id="modal-confirmation-view" style="display:none; text-align:center;">
-      <h3 class="typo-h3" style="font-size:1.4rem; margin-bottom:12px; color:#830c0e;">Thanks for reaching out!</h3>
-      <p class="typo-body" style="font-size:1rem; line-height:1.6; color:#830c0e; margin-bottom:24px;">I've got your message — I'll get back to you soon. Talk soon!</p>
-      <button class="btn-outline" id="modal-confirmation-close-btn" style="width:100%;">Close</button>
+      <h3 class="typo-h3">Thanks for reaching out!</h3>
+      <p class="modal-subtitle">I've got your message — I'll get back to you soon. Talk soon!</p>
+      <button class="btn-outline" id="modal-confirmation-close-btn" style="width:100%;"><span>Close</span></button>
     </div>
   </div>
 </div>
-  
-<!-- Hidden swap images -->
-<img id="swap-project-3-image-1" data-template-id="swap-project-3-image-1" loading="lazy" style="display:none;" src="canva://MAFf8VJJ_a4/1" alt="High Flash Casual Older and Younger Woman Wearing Headphones">
-<img id="swap-project-3-image-2" data-template-id="swap-project-3-image-2" loading="lazy" style="display:none;" src="canva://MAFf8otwArU/1" alt="High Flash Casual Tech Older Woman Surrounded by Smartphones">
-<img id="swap-project-3-image-3" data-template-id="swap-project-3-image-3" loading="lazy" style="display:none;" src="canva://MAFf8jGnRuE/1" alt="High Flash Casual Tech Group Holding Phones to Their Ears">
-<img id="swap-project-2-image-3" data-template-id="swap-project-2-image-3" loading="lazy" style="display:none;" src="canva://MAFDca5IOwo/1" alt="Woman with Face Jewels Under Her Eyes">
-<img id="swap-project-4-image-1" data-template-id="swap-project-4-image-1" loading="lazy" style="display:none;" src="canva://MAEhtLmL15A/1" alt="Purple Tube of Facial Cream on Orange Background">
-<img id="swap-project-4-image-2" data-template-id="swap-project-4-image-2" loading="lazy" style="display:none;" src="canva://MAEhtM4e5Io/1" alt="Colorful Eyeshadow Palette Flatlay">
-<img id="swap-project-4-image-3" data-template-id="swap-project-4-image-3" loading="lazy" style="display:none;" src="canva://MAEhtG2Q1kE/1" alt="Composition of Cosmetic Products on Pink Background">
-<img id="swap-project-1-image-1" data-template-id="swap-project-1-image-1" loading="lazy" style="display:none;" src="canva://MAFDcaw91tM/1" alt="Happy Woman with Gems and Plaster on Face">
-<img id="upload-project-1-image-1" data-template-id="upload-project-1-image-1" loading="lazy" style="display:none;" src="canva://MAHC2WeIvOM/1" alt="Woman with colorful face stickers smiling">
-<img id="swap-project-1-image-2" data-template-id="swap-project-1-image-2" loading="lazy" style="display:none;" src="canva://MAFDcbaaL_U/1" alt="Female Hand with Colorful Stickers Holding a Lip Gloss">
-<img id="upload-project-1-image-2" data-template-id="upload-project-1-image-2" loading="lazy" style="display:none;" src="canva://MAHCftfHZAA/1" alt="Hand with colorful stickers holding red cosmetic tube">
-<img id="swap-first-project-image-3" data-template-id="swap-first-project-image-3" loading="lazy" style="display:none;" src="canva://MAFDcSaeIGA/1" alt="Woman Applying Mascara on Her Female Friend's Lashes">
-<img id="swap-project-2-image-1" data-template-id="swap-project-2-image-1" loading="lazy" style="display:none;" src="canva://MAFDcZWHl_8/1" alt="Woman Applying Yellow Eyeshadow">
-<img id="swap-project-2-image-2" data-template-id="swap-project-2-image-2" loading="lazy" style="display:none;" src="canva://MAFDcbBl4DM/1" alt="Two Happy Diverse Women in Colorful Makeup">
 
-<script src="/_sdk/0a2c59aba90bafcf.editing_sdk.js" integrity="sha512-oJ0eVi6NgEzXGPCIPXJiGxB6ZRyIzQ1VF+WywtAc5NXBkRu8KT/0qsMQvecuVbkhSpdfToUqXoPwRVBZaa+Xxw=="></script>
 <script src="script.js" defer></script>
-
 </body>
 </html>
